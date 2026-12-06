@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basic vs Advanced English – Image Maker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400..700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400..800;1,400..800&family=Caveat:wght@400..700&family=Space+Mono&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f3ee;--card:#fff;--ink:#222;--mute:#777;--line:#d9d7cc;--acc:#232520;--accfg:#f4f3ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#161714;--card:#202220;--ink:#eee;--mute:#999;--line:#3a3c38;--acc:#ebe9dd;--accfg:#161714}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161714;--card:#202220;--ink:#eee;--mute:#999;--line:#3a3c38;--acc:#ebe9dd;--accfg:#161714}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:14px;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.prev{position:sticky;top:14px}}
+h1{font-size:18px;margin:0 0 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+canvas{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:600;cursor:pointer;padding:4px 0}
+.row{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.row.c{grid-template-columns:1fr 54px}
+.row span.v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%}
+input[type=color]{width:54px;height:30px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:var(--accfg);cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute);margin:4px 0}
+.msg{font-size:12px;color:var(--mute);min-height:16px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="prev card">
+  <h1>Basic → Advanced image maker</h1>
+  <canvas id="cv" width="1080" height="1350"></canvas>
+  <div class="nav"><button class="sec" id="prv">‹</button><span id="idx">1 / 1</span><button class="sec" id="nxt">›</button></div>
+  <div class="btns"><button id="dl1">Download this PNG</button><button id="gal">Save all to gallery</button><button id="dlAll" class="sec">ZIP</button></div>
+  <div class="hint">“Save all to gallery” opens your phone’s share sheet with every image so you can tap Save Images once. If that isn’t available, it saves them one by one.</div>
+  <div class="msg" id="msg"></div>
+ </div>
+
+ <div class="card">
+  <details open><summary>Bulk text</summary>
+   <div class="hint">One pair per line: <b>basic | advanced</b>. The preview shows the selected line.</div>
+   <textarea id="bulk">I am so sad. | I feel blue.
+I am very tired. | I am running on fumes.
+It is very easy. | It’s a piece of cake.
+I am so happy. | I’m over the moon.</textarea>
+  </details>
+
+  <details><summary>Labels &amp; size</summary>
+   <div class="row c"><span>Top label</span></div><input type="text" id="lt" value="BASIC ENGLISH">
+   <div class="row c"><span>Bottom label</span></div><input type="text" id="lb" value="ADVANCED ENGLISH">
+   <div class="row c"><span>Canvas</span></div>
+   <select id="size"><option value="1080x1350" selected>Portrait 1080×1350</option><option value="1080x1080">Square 1080×1080</option><option value="1080x1920">Story 1080×1920</option><option value="1920x1080">Wide 1920×1080</option></select>
+  </details>
+
+  <details open><summary>Fonts</summary>
+   <div class="row c"><span>Main text font</span></div>
+   <select id="fm"><option>Fraunces</option><option>Playfair Display</option><option>Libre Baskerville</option><option>Cormorant Garamond</option><option>Lora</option><option>DM Serif Display</option><option>Inter</option><option>Poppins</option><option>Montserrat</option><option>Caveat</option><option>Georgia</option></select>
+   <label class="chk"><input type="checkbox" id="fi" checked> Italic</label>
+   <div class="row c"><span>Main text weight</span></div>
+   <select id="fb"><option value="400">Regular</option><option value="600" selected>Semi-bold</option><option value="700">Bold</option></select>
+   <div class="row c"><span>Label font</span></div>
+   <select id="fl"><option>Space Mono</option><option>DM Mono</option><option>IBM Plex Mono</option><option>Inter</option><option>Montserrat</option><option>Poppins</option></select>
+  </details>
+
+  <details open><summary>Text sizes</summary>
+   <div class="row"><span>Top label</span><input type="range" id="s_tl" min="10" max="80" value="21"><span class="v"></span></div>
+   <div class="row"><span>Top text</span><input type="range" id="s_tt" min="24" max="260" value="96"><span class="v"></span></div>
+   <div class="row"><span>Bottom label</span><input type="range" id="s_bl" min="10" max="80" value="21"><span class="v"></span></div>
+   <div class="row"><span>Bottom text</span><input type="range" id="s_bt" min="24" max="260" value="70"><span class="v"></span></div>
+   <div class="row"><span>Label spacing</span><input type="range" id="sp" min="0" max="16" value="5"><span class="v"></span></div>
+   <div class="row"><span>Label gap</span><input type="range" id="gap" min="0" max="120" value="36"><span class="v"></span></div>
+  </details>
+
+  <details open><summary>Colors</summary>
+   <div class="row c"><span>Top background</span><input type="color" id="c_tb" value="#ebe9dd"></div>
+   <div class="row c"><span>Bottom background</span><input type="color" id="c_bb" value="#232520"></div>
+   <div class="row c"><span>Top text</span><input type="color" id="c_tt" value="#202220"></div>
+   <div class="row c"><span>Bottom text</span><input type="color" id="c_bt" value="#ebe9dd"></div>
+   <div class="row c"><span>Top label</span><input type="color" id="c_tl" value="#6f6e63"></div>
+   <div class="row c"><span>Bottom label</span><input type="color" id="c_bl" value="#9a9888"></div>
+   <div class="row c"><span>Page margin</span><input type="color" id="c_pg" value="#f4f3ee"></div>
+  </details>
+
+  <details open><summary>Divider &amp; layout</summary>
+   <label class="chk"><input type="checkbox" id="dv" checked> Line between the two parts</label>
+   <div class="row"><span>Line thickness</span><input type="range" id="dt" min="1" max="24" value="3"><span class="v"></span></div>
+   <div class="row c"><span>Line color</span><input type="color" id="c_dv" value="#2b2b2b"></div>
+   <label class="chk"><input type="checkbox" id="nt" checked> Notch on the line</label>
+   <div class="row"><span>Notch size</span><input type="range" id="ns" min="8" max="60" value="20"><span class="v"></span></div>
+   <label class="chk"><input type="checkbox" id="bd" checked> Outer border</label>
+   <div class="row"><span>Border width</span><input type="range" id="bw" min="1" max="20" value="3"><span class="v"></span></div>
+   <div class="row c"><span>Border color</span><input type="color" id="c_bd" value="#2b2b2b"></div>
+   <div class="row"><span>Margin</span><input type="range" id="mg" min="0" max="160" value="0"><span class="v"></span></div>
+   <div class="row"><span>Top part height</span><input type="range" id="sp2" min="25" max="75" value="50"><span class="v">%</span></div>
+   <div class="row"><span>Text width</span><input type="range" id="tw" min="40" max="95" value="80"><span class="v">%</span></div>
+  </details>
+  <button class="sec" id="rst" style="margin-top:8px">Reset all</button>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+if(typeof claude==='undefined'){window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return{status:'saved'}}}:null}}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const mainFont=px=>`${$('fi').checked?'italic ':''}${$('fb').value} ${px}px "${$('fm').value}",Georgia,serif`;
+const labFont=px=>`400 ${px}px "${$('fl').value}",ui-monospace,Menlo,monospace`;
+function loadFonts(){
+  return Promise.all([document.fonts.load(mainFont(40),'Aa'),document.fonts.load(labFont(20),'Aa')]).catch(()=>{}).then(render);
+}
+const ids=[...document.querySelectorAll('input,select,textarea')].map(e=>e.id);
+const defaults={};ids.forEach(i=>{const e=$(i);defaults[i]=e.type==='checkbox'?e.checked:e.value});
+let cur=0;
+
+function pairs(){
+  const p=$('bulk').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const k=l.indexOf('|');return k<0?[l,'']:[l.slice(0,k).trim(),l.slice(k+1).trim()];});
+  return p.length?p:[['','']];
+}
+function wrap(c,text,max){
+  const words=text.split(/\s+/),lines=[];let l='';
+  for(const w of words){const t=l?l+' '+w:w;if(c.measureText(t).width>max&&l){lines.push(l);l=w}else l=t}
+  if(l)lines.push(l);return lines;
+}
+function draw(c,W,H,basic,adv){
+  const v=i=>+$(i).value,col=i=>$(i).value;
+  const m=v('mg'),x0=m,y0=m,w=W-2*m,h=H-2*m;
+  c.clearRect(0,0,W,H);
+  c.fillStyle=col('c_pg');c.fillRect(0,0,W,H);
+  const split=y0+h*v('sp2')/100;
+  c.fillStyle=col('c_tb');c.fillRect(x0,y0,w,split-y0);
+  c.fillStyle=col('c_bb');c.fillRect(x0,split,w,y0+h-split);
+  const sc=W/1080;
+  function block(label,text,top,bot,ls,ts,lc,tc){
+    const cx=x0+w/2,maxW=w*v('tw')/100,lsz=ls*sc,tsz=ts*sc,gap=v('gap')*sc;
+    c.textAlign='center';c.textBaseline='alphabetic';
+    c.font=mainFont(tsz);
+    const lines=wrap(c,text,maxW),lh=tsz*1.15;
+    const total=lsz+gap+(lines.length?lines.length*lh:0);
+    let y=top+(bot-top-total)/2+lsz*.8;
+    c.font=labFont(lsz);c.fillStyle=lc;
+    try{c.letterSpacing=(v('sp')*sc)+'px'}catch(e){}
+    c.fillText(label,cx+v('sp')*sc/2,y);
+    try{c.letterSpacing='0px'}catch(e){}
+    y+=gap+tsz*.75;
+    c.font=mainFont(tsz);c.fillStyle=tc;
+    lines.forEach((ln,i)=>c.fillText(ln,cx,y+i*lh));
+  }
+  block($('lt').value,basic,y0,split,v('s_tl'),v('s_tt'),col('c_tl'),col('c_tt'));
+  block($('lb').value,adv,split,y0+h,v('s_bl'),v('s_bt'),col('c_bl'),col('c_bt'));
+  if($('dv').checked){
+    const t=v('dt')*sc;c.fillStyle=col('c_dv');c.fillRect(x0,split-t/2,w,t);
+    if($('nt').checked){
+      const n=v('ns')*sc,cx=x0+w/2;
+      c.fillStyle=col('c_tb');c.beginPath();
+      c.moveTo(cx-n,split+t/2);c.lineTo(cx-n,split);c.lineTo(cx,split-n);c.lineTo(cx+n,split);c.lineTo(cx+n,split+t/2);c.closePath();c.fill();
+      c.strokeStyle=col('c_dv');c.lineWidth=Math.max(1,t*.8);c.lineJoin='miter';
+      c.beginPath();c.moveTo(cx-n,split);c.lineTo(cx,split-n);c.lineTo(cx+n,split);c.stroke();
+    }
+  }
+  if($('bd').checked){const b=v('bw')*sc;c.strokeStyle=col('c_bd');c.lineWidth=b;c.strokeRect(x0+b/2,y0+b/2,w-b,h-b)}
+}
+function dims(){return $('size').value.split('x').map(Number)}
+function render(){
+  const [W,H]=dims();if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const p=pairs();if(cur>=p.length)cur=p.length-1;if(cur<0)cur=0;
+  draw(ctx,W,H,p[cur][0],p[cur][1]);
+  $('idx').textContent=(cur+1)+' / '+p.length;
+  document.querySelectorAll('.row').forEach(r=>{const i=r.querySelector('input[type=range]'),s=r.querySelector('.v');if(i&&s&&!s.textContent.includes('%'))s.textContent=i.value;else if(i&&s)s.textContent=i.value+'%'});
+}
+function blobOf(canvas){return new Promise(r=>canvas.toBlob(r,'image/png'))}
+function say(t){$('msg').textContent=t}
+async function save(name,data){
+  let d=null;try{d=await claude.use('downloads')}catch(e){}
+  if(!d){say('Saving isn’t available in this view. Open the artifact on a computer or in the Claude app.');return}
+  try{await d.save({filename:name,data});say('Saved '+name)}catch(e){say(e&&e.code==='declined'?'Save cancelled.':'Couldn’t save: '+(e&&e.message||e))}
+}
+const slug=s=>(s||'image').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'image';
+$('dl1').onclick=async()=>{const p=pairs()[cur];await save(String(cur+1).padStart(2,'0')+'-'+slug(p[1]||p[0])+'.png',await blobOf(cv))};
+$('dlAll').onclick=async()=>{
+  const p=pairs();const btn=$('dlAll');btn.disabled=true;
+  try{
+    if(typeof JSZip==='undefined'){say('ZIP library didn’t load.');return}
+    const z=new JSZip(),[W,H]=dims(),off=document.createElement('canvas');off.width=W;off.height=H;
+    const oc=off.getContext('2d');
+    for(let i=0;i<p.length;i++){
+      say('Rendering '+(i+1)+' / '+p.length+'…');
+      draw(oc,W,H,p[i][0],p[i][1]);
+      z.file(String(i+1).padStart(2,'0')+'-'+slug(p[i][1]||p[i][0])+'.png',await blobOf(off));
+    }
+    const zb=await z.generateAsync({type:'blob'});
+    await save('english-images.zip',zb);
+  }finally{btn.disabled=false}
+};
+$('prv').onclick=()=>{cur=Math.max(0,cur-1);render()};
+$('nxt').onclick=()=>{cur=Math.min(pairs().length-1,cur+1);render()};
+$('rst').onclick=()=>{ids.forEach(i=>{if(i==='bulk')return;const e=$(i);e.type==='checkbox'?e.checked=defaults[i]:e.value=defaults[i]});loadFonts()};
+const FONT_IDS=['fm','fi','fb','fl'];
+ids.forEach(i=>$(i).addEventListener('input',FONT_IDS.includes(i)?loadFonts:render));
+$('gal').onclick=async()=>{
+  const p=pairs(),btn=$('gal');btn.disabled=true;
+  try{
+    const [W,H]=dims(),off=document.createElement('canvas');off.width=W;off.height=H;const oc=off.getContext('2d');
+    await Promise.all([document.fonts.load(mainFont(40),'Aa'),document.fonts.load(labFont(20),'Aa')]).catch(()=>{});
+    const files=[];
+    for(let i=0;i<p.length;i++){
+      draw(oc,W,H,p[i][0],p[i][1]);
+      files.push(new File([await blobOf(off)],String(i+1).padStart(2,'0')+'-'+slug(p[i][1]||p[i][0])+'.png',{type:'image/png'}));
+    }
+    if(navigator.canShare&&navigator.canShare({files})){
+      try{await navigator.share({files});say('Shared '+files.length+' images.');return}
+      catch(e){if(e&&e.name==='AbortError'){say('Cancelled.');return}}
+    }
+    let d=null;try{d=await claude.use('downloads')}catch(e){}
+    if(!d){say('Saving isn’t available in this view. Open the artifact on a computer or in the Claude app.');return}
+    let n=0;
+    for(const f of files){
+      let ok=false;
+      for(let t=0;t<4&&!ok;t++){
+        try{await d.save({filename:f.name,data:f});ok=true;n++;say('Saved '+n+' / '+files.length)}
+        catch(e){
+          if(e&&e.code==='declined'){say('Stopped after '+n+' of '+files.length+'.');return}
+          if(e&&e.code==='rate_limited'){await new Promise(r=>setTimeout(r,1500));continue}
+          say('Couldn’t save: '+(e&&e.message||e));return;
+        }
+      }
+      if(!ok){say('Saved '+n+' of '+files.length+'. Try again for the rest.');return}
+    }
+    say('Saved all '+n+' images.');
+  }finally{btn.disabled=false}
+};
+render();
+loadFonts();
+document.fonts.ready.then(render);
+</script>
+</body>
+</html>
